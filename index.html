@@ -2749,6 +2749,7 @@ function paintIcons(){
     if(CURRENCIES.some(c=>!ART["cur:"+c[0]])&&!paintIcons._t) paintIcons._t=setTimeout(()=>{ paintIcons._t=0; paintIcons(); },120000); });
 }
 function ensureAmbientArt(force){
+  if(navigator.onLine===false) return;                         /* v1.24.0: offline, so wait for the "online" signal instead of failing */
   if(!S.bullArtV4){ S.bullArtV4=true; S.bullFace="left"; save(); delete ART.bull; delete ART.bull_pasty; }
   paintIcons(); paintPupae(); paintEggs(); paintEventGround(); paintApples(); paintButtonIcons(); paintSnail(); paintAllShopObjects();
   if(!force&&Date.now()<int(S.genCool)) return;
@@ -2925,7 +2926,7 @@ async function shrinkPng(src,w){
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
   return c.toDataURL("image/png");
 }
-const VERSION="1.23.0";
+const VERSION="1.24.0";
 const BUILD="v"+VERSION;
 function applyPaper(){
   const root=document.documentElement;
@@ -3289,6 +3290,9 @@ function keeperPanel(){
   const sec=(t,body)=>`<div class="kk-sec"><div class="kk-h">${t}</div>${body}</div>`;
   const kv=(k,v)=>`<div class="kk-kv"><span>${k}</span><span class="mono">${v}</span></div>`;
   openSheet(`<div class="kk-title">C-Keeki</div>
+    ${sec("Offline",kv("Saved on this phone",esc(offlineLine()))+kv("Service worker",navigator.serviceWorker&&navigator.serviceWorker.controller?"running":"not yet (reopen once)")
+      +(OFF.err?`<div class="kk-err mono">${esc(OFF.err)}</div>`:"")
+      +`<div class="kk-row"><button class="btn" data-seed="koff" onclick="offlineFill(true);setTimeout(keeperPanel,400)">Save for offline now</button></div>`)}
     ${sec("Pictures",kv("Painted",int(g.ok)+" of "+int(g.calls)+" sent")+kv("Currency icons",CURRENCIES.filter(c=>ART["cur:"+c[0]]).length+" of 9")
       +kv("Portraits waiting",missing)+kv("Eggs waiting",eggsMissing)+kv("Button pictures waiting",Object.keys(BI_WHO).filter(h=>!ART["bi:"+h]).length)+kv("Shop pictures waiting",Object.keys(SHOPS).reduce((a,k)=>a+SHOPS[k].items.filter((it,i)=>!ART[shopObjKey(k,i)]).length,0))+kv("Cocoons waiting",S.plantimals.filter(p=>p.pupaUntil&&!ART["pupa:"+p.id]).length)
       +`<div class="kk-err mono">${esc(g.err||S.iconErr||"No problems.")}</div>
@@ -6286,6 +6290,50 @@ function boot(){
       location.replace(location.pathname+"?u="+encodeURIComponent(m[1]));
     }).catch(()=>{});
   }catch(e){}
+})();
+/* ══ v1.24.0 OFFLINE ══ the garden is kept on the phone so it plays with no data and no signal (sw.js + offline.json) */
+const OFF_CACHE="kg-offline-1";
+const OFF={have:0,total:0,busy:false,err:"",at:0};
+try{ Object.assign(OFF,JSON.parse(localStorage.getItem("kg_off")||"{}"),{busy:false}); }catch(e){}
+function offSave(){ try{ localStorage.setItem("kg_off",JSON.stringify({have:OFF.have,total:OFF.total,err:OFF.err,at:OFF.at})); }catch(e){} }
+async function offlineFill(force){
+  if(OFF.busy||!window.caches||!window.fetch||location.protocol==="file:") return;
+  if(navigator.onLine===false) return;
+  const c=navigator.connection; if(!force&&c&&(c.type==="cellular"||c.saveData)) return;   /* the big download waits for Wi-Fi */
+  OFF.busy=true; OFF.err="";
+  try{
+    const cache=await caches.open(OFF_CACHE);
+    const lr=await fetch("offline.json?cb="+Date.now(),{cache:"no-store"}); if(!lr.ok) throw new Error("list "+lr.status);
+    const list=await lr.json();
+    await cache.put("offline.json",new Response(JSON.stringify(list),{headers:{"Content-Type":"application/json"}}));
+    const urls=(list.files||[]).slice(); OFF.total=urls.length+(list.fonts||[]).length; OFF.have=0;
+    for(const u of urls){
+      if(await cache.match(u,{ignoreSearch:true})){ OFF.have++; continue; }
+      try{ const r=await fetch(u,{cache:"no-store"}); if(r.ok&&r.status===200){ await cache.put(u,r); OFF.have++; } else OFF.err=u+": "+r.status; }
+      catch(e){ OFF.err=u+": "+(e&&e.message||e); if(navigator.onLine===false) break; }
+      if(OFF.have%5===0) offSave();
+    }
+    for(const css of (list.fonts||[])){
+      try{
+        let r=await cache.match(css,{ignoreVary:true});
+        if(!r){ r=await fetch(css,{mode:"cors"}); if(!r.ok) throw new Error(r.status); await cache.put(css,r.clone()); }
+        const t=await r.text(); let all=true;
+        for(const m of t.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)){
+          if(await cache.match(m[1],{ignoreVary:true})) continue;
+          try{ const f=await fetch(m[1],{mode:"cors"}); if(f.ok) await cache.put(m[1],f); else all=false; }catch(e){ all=false; }
+        }
+        if(all) OFF.have++;
+      }catch(e){ OFF.err="fonts: "+(e&&e.message||e); }
+    }
+  }catch(e){ OFF.err=String(e&&e.message||e); }
+  OFF.busy=false; OFF.at=Date.now(); offSave();
+  try{ if(document.querySelector(".kk-title")) keeperPanel(); }catch(e){}
+}
+function offlineLine(){ return OFF.total? (OFF.have>=OFF.total?"READY · all "+OFF.total+" saved":(OFF.busy?"saving… ":"")+OFF.have+" of "+OFF.total+" saved") : (OFF.busy?"saving…":"not yet"); }
+(function(){
+  if(location.protocol==="file:"||!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js",{scope:"./"}).then(()=>setTimeout(()=>offlineFill(false),6000)).catch(e=>{ OFF.err="sw: "+(e&&e.message||e); offSave(); });
+  window.addEventListener("online",()=>{ S.genCool=0; save(); setTimeout(()=>{ try{ ensureAmbientArt(true); }catch(e){} offlineFill(false); },3000); });
 })();
 function setLoad(p){ const f=document.getElementById("lfill"); if(f) f.style.width=Math.round(p)+"%"; }
 function hideLoad(){ const l=document.getElementById("load"); if(l){ setLoad(100); setTimeout(()=>l.classList.add("gone"),250); setTimeout(()=>l.remove(),900); } }
