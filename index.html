@@ -2479,7 +2479,7 @@ function artPrompt(p){
     `Its face: ${L.face}. Its body: ${L.body}.`,
     BEH_DESC[ph.behavior],
     p.mutation?MUT_DESC[p.mutation]:"", p.variant?variantDesc(p.variant):"",
-    `MUST BE CLEARLY VISIBLE IN ALL THREE PANELS, obvious at a glance: (1) ${appTxt}; (2) its colors, ${cols.join(" and ")}; (3) its markings, ${markTxt}, showing all over its body; (4) its whole body covered in ${SURF_DESC[ph.surface]}. Show the full body from head to root-feet inside each panel, with space above the head, never cropped.`,
+    `MUST BE CLEARLY VISIBLE IN ALL THREE PANELS, obvious at a glance: (1) ${appTxt}; (2) its colors, ${cols.join(" and ")}; (3) its markings, ${markTxt}, showing all over its body; (4) its whole body covered in ${SURF_DESC[ph.surface]}; (5) the wrongness, unmistakable, not hidden or softened: ${L.wrong}; (6) its face exactly as described: ${L.face}. Show the full body from head to root-feet inside each panel, with space above the head, never cropped.`,
     `Hidden in the ${EGG_ZONES[egg.z][0]} of every panel, small but clearly recognizable: ${PAINT[egg.n]}. Also in the scene: ${L.scale}.`,
     MEDIUM, MOOD,
     "No text, labels, numbers, captions or signatures anywhere."
@@ -2926,7 +2926,7 @@ async function shrinkPng(src,w){
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
   return c.toDataURL("image/png");
 }
-const VERSION="1.24.0";
+const VERSION="1.24.1";
 const BUILD="v"+VERSION;
 function applyPaper(){
   const root=document.documentElement;
