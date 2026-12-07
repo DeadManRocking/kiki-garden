@@ -42,7 +42,7 @@ self.addEventListener("fetch",e=>{
   if(u.origin!==self.location.origin) return;                       /* OpenAI, ntfy, Google: always live */
   const base=new URL("./",self.registration.scope).pathname;
   const rel=u.pathname.slice(base.length);
-  if(u.searchParams.has("cb")||/^(bell-orchard\/|ui-painter|book-painter|vibe\.html)/.test(rel)) return;   /* update checks and other pages */
+  if(u.searchParams.has("cb")||/^(bell-orchard\/|go\/|ui-painter|book-painter|vibe\.html)/.test(rel)) return;   /* update checks and other pages */
   if(req.mode==="navigate"||rel===""||rel.endsWith("/")||rel.endsWith(".html")){ e.respondWith(page(req)); return; }
   e.respondWith(asset(req,false));
 });

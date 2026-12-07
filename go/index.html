@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Charles De Raedt · Medford</title>
+<meta name="description" content="Grants, AI automation and custom songs. Medford, Oregon. 458.302.5509">
+<style>
+@font-face{font-family:Cinzel;src:url(Cinzel.ttf)}@font-face{font-family:Spectral;src:url(Spectral-Regular.ttf)}@font-face{font-family:Spectral;font-style:italic;src:url(Spectral-Italic.ttf)}
+:root{--bg:#07061a;--card:#100d28;--grey:#9a9a9e;--tan:#c7a77d;--gold1:#f6c873;--gold2:#d9902f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 30% 0%,#14113a,#07061a 60%) fixed;color:var(--grey);font:17px/1.6 Spectral,Georgia,serif}
+main{max-width:680px;margin:auto;padding:32px 18px 60px}
+.gold{background:linear-gradient(180deg,var(--gold1),var(--gold2) 60%,#a8661c);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:700 30px Cinzel,serif;letter-spacing:3px;margin:8px 0 0} h2{font:700 20px Cinzel,serif;letter-spacing:2px;margin:0 0 6px}
+.sub{color:#b4b4b8;letter-spacing:.5px}.tag{font-style:italic;color:var(--tan)}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}nav a{flex:1;min-width:150px;text-align:center;padding:12px;border:1px solid #6b5536;border-radius:8px;color:var(--tan);text-decoration:none;font-family:Cinzel;letter-spacing:1.5px;font-size:14px}
+section{background:var(--card);border:1px solid #2a2450;border-radius:12px;padding:20px;margin:18px 0}
+ul{padding-left:20px;margin:8px 0}li{margin:3px 0}
+.btn{display:inline-block;margin:10px 10px 0 0;padding:12px 18px;border-radius:8px;background:linear-gradient(180deg,#e9ab4c,#b8711f);color:#120d05;text-decoration:none;font-weight:600}
+.btn.alt{background:none;border:1px solid #6b5536;color:var(--tan)}
+audio{width:100%;margin:8px 0}.price{font-family:Cinzel;color:var(--tan);letter-spacing:1px}
+footer{text-align:center;font-size:14px;color:#6f6f73;margin-top:30px}
+</style></head><body><main>
+<div class="gold" style="font:700 15px Cinzel;letter-spacing:3px">CD</div>
+<h1 class="gold">CHARLES DE RAEDT</h1>
+<div class="sub">Grants · AI automation · Songs written for someone</div>
+<nav><a href="#song">A Song for Someone</a><a href="#ai">AI for Business</a><a href="#grants">Grants</a></nav>
+
+<section id="song"><h2 class="gold">A Song for Someone</h2>
+<p class="tag">The gift for the person who has everything.</p>
+<p>Tell me about them: their name, a memory, the way they laugh. I write their song from their story, produce it, and deliver it as a recording with a printed lyric sheet.</p>
+<p class="price">$40 · ready in 2 days · order by December 20 for Christmas</p>
+<div id="demos"></div>
+<a class="btn" href="sms:+14583025509?body=Hi%20Charles%2C%20I%27d%20like%20a%20song%20for%20">Text me to order</a><a class="btn alt" href="tel:+14583025509">Call</a>
+</section>
+
+<section id="ai"><h2 class="gold">AI for Business</h2>
+<p class="tag">AI that saves your business hours.</p>
+<ul><li>Automate the busywork: email, scheduling, paperwork, reports</li><li>Custom tools and apps built for how you actually work</li><li>Train your team to use AI with confidence</li></ul>
+<p>Tell me the task that eats your week. I'll tell you free whether it can be automated.</p>
+<a class="btn" href="sms:+14583025509?body=Hi%20Charles%2C%20the%20task%20that%20eats%20my%20week%20is%20">Text me the task</a><a class="btn alt" href="mailto:deraedtcj@gmail.com?subject=AI%20for%20my%20business">Email</a>
+</section>
+
+<section id="grants"><h2 class="gold">Grants</h2>
+<p class="tag">Grants found. Grants written. Grants kept.</p>
+<ul><li>Grant research and writing</li><li>RFP responses and proposals</li><li>Reporting and compliance</li><li>Funding calendars for the year ahead</li></ul>
+<p>For nonprofits, churches, schools and community groups. Bring me your next deadline.</p>
+<a class="btn" href="mailto:deraedtcj@gmail.com?subject=Grant%20help">Email me</a><a class="btn alt" href="tel:+14583025509">Call</a>
+</section>
+
+<footer>458.302.5509 · deraedtcj@gmail.com · Medford, Oregon</footer>
+</main>
+<script>
+/* Song demos appear automatically once files exist at demos/demo1.mp3 ... demo4.mp3 */
+(async()=>{const box=document.getElementById("demos");let n=0;
+for(let i=1;i<=4;i++){try{const r=await fetch("demos/demo"+i+".mp3",{method:"HEAD"});if(r.ok){if(!n)box.insertAdjacentHTML("beforeend","<p><b>Listen:</b></p>");n++;box.insertAdjacentHTML("beforeend",`<audio controls preload="none" src="demos/demo${i}.mp3"></audio>`);}}catch(e){}}})();
+</script></body></html>
