@@ -1252,7 +1252,7 @@ function navStrip(sh){
     b.remove();
   });
 }
-/* v1.18 SYMMETRY: every group of chips becomes balanced, centred rows (5 = 3+2, 7 = 4+3, 11 = 3+3+3+2) */
+/* v1.18 SYMMETRY: every group of chips becomes balanced, centered rows (5 = 3+2, 7 = 4+3, 11 = 3+3+3+2) */
 function balanceOpts(sh){
   const W=Math.max(200,(sh.clientWidth||Math.min(innerWidth,400))-40), GAP=8;
   sh.querySelectorAll(".opts:not([data-bal])").forEach(o=>{
@@ -1918,7 +1918,7 @@ function moistureCue(p){
   const h=(Date.now()-last)/3600000;
   if(h<4) return "The leaves sit heavy and full.";
   if(h<6) return "A faint curl has started at the edges.";
-  if(h<=10) return "The edges curl inward and the colour has gone dull.";
+  if(h<=10) return "The edges curl inward and the color has gone dull.";
   return "It has drawn itself tight and small.";
 }
 function gradeOf(score){
@@ -2926,7 +2926,7 @@ async function shrinkPng(src,w){
   c.getContext("2d").drawImage(im,0,0,c.width,c.height);
   return c.toDataURL("image/png");
 }
-const VERSION="1.24.1";
+const VERSION="1.24.2";
 const BUILD="v"+VERSION;
 function applyPaper(){
   const root=document.documentElement;
@@ -5137,7 +5137,7 @@ function bullWaitMins(){ return Math.ceil(((S.bullLast||0)+bullCool()-Date.now()
 const CHART_IMG="chart.webp?v=2";   /* the breeding chart (Plate I), hosted beside the game so it is only fetched when the Journal chart is opened */
 const BEATS=[
   "Bull comes down toward the Daddy.",
-  "The Daddy's flower centre begins to pulse.",
+  "The Daddy's flower center begins to pulse.",
   "It flicks its pollen, thick and sticky, onto Bull's proboscis.",
   "Bull's face is covered, dripping with it.",
   "A low, satisfied rumble.",
